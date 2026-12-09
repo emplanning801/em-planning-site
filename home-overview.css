@@ -125,3 +125,48 @@
   .proof-person h3 {font-size: 1.2rem}
   .proof-person p, .proof-record p {font-size: 1rem}
 }
+
+.sales-choices {padding-block: clamp(2.5rem, 5vw, 5rem); background: #fff; color: #173447}
+.sales-choices, .hire-choice {scroll-margin-top: 6rem}
+.sales-choices h2 {
+  margin: 0 0 .8rem;
+  color: #112d41;
+  font: 700 clamp(1.6rem, 2.7vw, 2.5rem)/1.45 var(--serif);
+  text-wrap: balance;
+}
+.sales-choices h3 {margin: 0 0 .65rem; font-size: clamp(1.12rem, 1.55vw, 1.4rem); line-height: 1.55; color: #153044}
+.sales-choices p {margin: .65rem 0; line-height: 1.85; font-size: 1.05rem; color: #304b5f}
+.choices-lead, .sales-accountability p, .cost-summary {max-width: 62em}
+.choices-grid, .hire-grid {display: grid; gap: 1rem; margin-block: 1.5rem 1rem}
+.choices-grid {grid-template-columns: repeat(3, minmax(0, 1fr))}
+.choices-grid article {padding: clamp(1rem, 2.2vw, 1.7rem); background: #f4f6f7; border-top: 3px solid #718896}
+.choices-grid .em-choice {background: #fff5eb; border-color: #ad501e}
+.choices-grid p + p {margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid #ced4d5}
+.sales-choices .choices-note, .sales-choices .cost-note {font-size: 1rem}
+.sales-accountability {margin: 1.6rem 0 0; border-left: 3px solid #b65a25; padding: .3rem 0 .3rem clamp(1rem, 2vw, 1.65rem)}
+.hire-choice {border-top: 1px solid #cbd6dc; margin-top: clamp(2.2rem, 4.5vw, 4rem); padding-top: clamp(2rem, 4vw, 3.5rem)}
+.hire-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem)}
+.cost-estimator {margin-block: 1.4rem; border: 1px solid #b8c8d0; background: #f4f7f8}
+.cost-estimator > summary {cursor: pointer; padding: 1rem; font-weight: 700; color: #17384e}
+.cost-body {padding: 0 clamp(1rem, 3vw, 2rem) 1rem}
+.cost-fields {border: 0; margin: .9rem 0; padding: 0; min-width: 0}
+.cost-fields legend {margin-bottom: .6rem; font-weight: 700}
+.cost-field {margin-bottom: .9rem}
+.cost-field label, .cost-field small {display: block}
+.cost-field input {width: min(12em, 100%); margin: .25rem 0; padding: .5rem; font: inherit; border: 1px solid #697e8a; border-radius: .25rem; color: #112d41; background: #fff}
+.cost-field small {font-size: .95rem; color: #344d5b}
+.cost-calculate {min-height: 44px; padding: .55rem 1rem; border: 0; background: #163d58; color: #fff; font: inherit; font-weight: 700; cursor: pointer}
+.cost-result:not(:empty) {display: block; margin: .8rem 0; font-weight: 700}
+.cost-plans {margin: .6rem 0}
+.cost-plans dt {font-weight: 700}
+.cost-plans dd {margin: .2rem 0 .65rem; line-height: 1.65}
+.choices-actions, .choices-links {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem}
+.choices-actions .btn {clip-path: none}
+.choices-links {margin-top: 2rem; padding-top: .85rem; border-top: 1px solid #cbd6dc}
+.choices-links a {padding-block: .4rem; color: #163d58; text-decoration: underline; text-underline-offset: .23em}
+.sales-choices :is(a, button, input, summary):focus-visible {outline: 3px solid #ad501e; outline-offset: 3px}
+@media (max-width: 800px) {
+  .choices-grid, .hire-grid {grid-template-columns: 1fr}
+  .choices-grid {gap: .8rem}
+  .sales-choices h2 {font-size: clamp(1.5rem, 4.4vw, 2rem)}
+}
