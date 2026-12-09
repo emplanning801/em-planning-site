@@ -18,12 +18,22 @@
     ["company", "会社名"],
     ["email", "メールアドレス"],
     ["phone", "電話番号"],
-    ["topic", "ご相談の種類"],
+    ["industry", "業種"],
+    ["support", "希望する支援"],
+    ["plan", "希望プラン"],
+    ["start", "開始希望時期"],
     ["message", "ご相談内容"],
   ];
   let reviewing = false;
   let pending = false;
+  let completed = false;
   reviewButton.hidden = false;
+  const selectedPlan = new URLSearchParams(location.search).get('plan');
+  if (['trial','sales','team'].includes(selectedPlan)) {
+    form.elements.namedItem('plan').value = selectedPlan;
+    const details = form.querySelector('.optional-fields');
+    if (details) details.open = true;
+  }
 
   const clearError = () => {
     error.hidden = true;
@@ -31,7 +41,7 @@
   };
 
   const edit = () => {
-    if (pending) return;
+    if (pending || completed) return;
     reviewing = false;
     review.hidden = true;
     fields.hidden = false;
@@ -40,7 +50,7 @@
   };
 
   const prepareReview = () => {
-    if (pending) return;
+    if (pending || completed) return;
     clearError();
     // Whitespace-only required values must not pass native validation.
     for (const [name] of fieldLabels) {
@@ -55,7 +65,8 @@
       const term = document.createElement("dt");
       const description = document.createElement("dd");
       term.textContent = label;
-      description.textContent = form.elements.namedItem(name).value || "未入力";
+      const field = form.elements.namedItem(name);
+      description.textContent = field.tagName === "SELECT" ? field.options[field.selectedIndex].text : field.value || "未入力";
       reviewContent.append(term, description);
     }
     reviewing = true;
@@ -69,7 +80,7 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || completed) return;
     // Pressing Enter in an input also opens the confirmation, never sends it.
     if (!reviewing) {
       prepareReview();
@@ -109,6 +120,7 @@
         return;
       }
 
+      completed = true;
       reviewing = false;
       review.hidden = true;
       fields.hidden = true;
@@ -135,8 +147,8 @@
     } finally {
       clearTimeout(timeout);
       pending = false;
-      sendButton.disabled = false;
-      editButton.disabled = false;
+      sendButton.disabled = completed;
+      editButton.disabled = completed;
       form.removeAttribute("aria-busy");
       status.textContent = "";
     }

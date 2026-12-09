@@ -15,8 +15,8 @@
 <link rel="icon" href="logo-primary.jpg.JPG">
 <link rel="canonical" href="https://em-planning.co.jp/contact.html">
 <link rel="stylesheet" href="upgrade-20260918.css?v=20261024-1">
-<link rel="stylesheet" href="contact-form.css?v=20261106-1">
-<script defer src="contact-form.js?v=20261106-1"></script>
+<link rel="stylesheet" href="contact-form.css?v=20261210-service">
+<script defer src="contact-form.js?v=20261210-service"></script>
 </head>
 <body class="page-contact">
 <header class="site-header">
@@ -60,28 +60,32 @@
 <div class="contact-grid">
 <section class="inquiry-panel" aria-labelledby="inquiry-heading">
 <p class="section-label">CONTACT FORM</p>
-<h2 id="inquiry-heading">このページから、そのまま相談できます。</h2>
-<p>メールアプリは不要です。必須項目をご入力のうえ、内容をご確認ください。</p>
+<h2 id="inquiry-heading">営業の課題をお聞かせください。</h2>
+<p>初回相談は無料です。お問い合わせだけで契約や費用は発生しません。</p>
 <form id="inquiry-form" action="https://formspree.io/f/mbggbbpw" method="POST">
 <input type="hidden" name="_subject" value="【HPお問い合わせ】EM PLANNING">
 <div id="inquiry-fields">
 <div class="inquiry-row">
 <div><label for="inquiry-name">お名前 <span class="required-label">必須</span></label><input id="inquiry-name" name="name" autocomplete="name" required maxlength="100"></div>
-<div><label for="inquiry-company">会社名 <span class="optional-label">任意</span></label><input id="inquiry-company" name="company" autocomplete="organization" maxlength="150"></div>
+<div><label for="inquiry-company">会社名 <span class="required-label">必須</span></label><input id="inquiry-company" name="company" autocomplete="organization" required maxlength="150"></div>
 </div>
 <label for="inquiry-email">メールアドレス <span class="required-label">必須</span></label><input id="inquiry-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="inquiry-email-help"><p id="inquiry-email-help" class="inquiry-help">ご返信先のメールアドレスを入力してください。</p>
 <label for="inquiry-phone">電話番号 <span class="optional-label">任意</span></label><input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
-<label for="inquiry-topic">ご相談の種類 <span class="required-label">必須</span></label><select id="inquiry-topic" name="topic" required><option value="">選択してください</option><option>営業支援・営業代行</option><option>営業戦略・案件管理</option><option>営業チーム・組織づくり</option><option>その他・まだ決まっていない</option></select>
+<details class="optional-fields"><summary>希望・業種などを追加する（任意）</summary>
+<label for="inquiry-industry">業種 <span class="optional-label">任意</span></label><input id="inquiry-industry" name="industry" maxlength="100" placeholder="例：製造業">
+<label for="inquiry-support">希望する支援 <span class="optional-label">任意</span></label><select id="inquiry-support" name="support"><option value="">選択してください</option><option>新規開拓</option><option>商談対応</option><option>営業企画</option><option>チーム管理</option><option>未定</option></select>
+<label for="inquiry-plan">希望プラン <span class="optional-label">任意</span></label><select id="inquiry-plan" name="plan"><option value="">相談して決めたい</option><option value="trial">1か月トライアル（10万円・税別）</option><option value="sales">社外営業担当（30万円／月・税別）</option><option value="team">営業実務・チーム支援（50万円／月・税別）</option></select>
+<label for="inquiry-start">開始希望時期 <span class="optional-label">任意</span></label><input id="inquiry-start" name="start" maxlength="100" placeholder="例：来月以降、相談して決めたい"></details>
 <label for="inquiry-message">ご相談内容 <span class="required-label">必須</span></label><textarea id="inquiry-message" name="message" rows="7" required maxlength="5000" aria-describedby="inquiry-message-help" placeholder="現在困っていることや、相談したいことをお書きください。"></textarea><p id="inquiry-message-help" class="inquiry-help">5,000文字以内。顧客の個人情報や機密情報は入力しないでください。</p>
 <p class="inquiry-help">送信にはFormspreeを利用します。入力内容は同サービスを通じて当社へ届き、米国等の国外で処理・保管される場合があります。詳しくは<a href="privacy.html#contact-form-privacy" target="_blank" rel="noopener">個人情報の取り扱い（別タブ）</a>をご確認ください。</p>
 <label class="inquiry-consent"><input type="checkbox" name="consent" value="個人情報の取り扱い・Formspree経由の送信に同意" required><span>個人情報の取り扱いと上記の送信方法を確認し、同意します。<span class="required-label">必須</span></span></label>
-<button id="review-button" class="inquiry-primary" type="button" hidden>入力内容を確認する</button>
-<noscript><p>入力内容をご確認のうえ、送信してください。送信後はFormspreeの受付画面へ移動します。</p><button class="inquiry-primary" type="submit">この内容で送信する</button></noscript>
+<p class="inquiry-help">送信内容はご相談への対応に使用します。営業メール配信への同意としては扱いません。</p><button id="review-button" class="inquiry-primary" type="button" hidden>入力内容を確認する</button>
+<noscript><p>入力内容をご確認のうえ、送信してください。送信後はFormspreeの受付画面へ移動します。</p><button class="inquiry-primary" type="submit">この内容で相談する</button></noscript>
 </div>
-<section id="inquiry-review" hidden aria-labelledby="review-title"><h3 id="review-title" tabindex="-1">入力内容の確認</h3><p>特にメールアドレスにお間違いがないかご確認ください。</p><dl id="review-content"></dl><div class="inquiry-actions"><button id="edit-button" class="inquiry-secondary" type="button">入力内容を修正する</button><button id="send-button" class="inquiry-primary" type="submit">この内容で送信する</button></div></section>
+<section id="inquiry-review" hidden aria-labelledby="review-title"><h3 id="review-title" tabindex="-1">入力内容の確認</h3><p>特にメールアドレスにお間違いがないかご確認ください。</p><dl id="review-content"></dl><div class="inquiry-actions"><button id="edit-button" class="inquiry-secondary" type="button">入力内容を修正する</button><button id="send-button" class="inquiry-primary" type="submit">この内容で相談する</button></div></section>
 <p id="inquiry-status" role="status" aria-live="polite"></p><p id="inquiry-error" role="alert" hidden></p>
 </form>
-<section id="inquiry-success" hidden aria-labelledby="success-title"><h3 id="success-title" tabindex="-1">お問い合わせを受け付けました。</h3><p>ご相談ありがとうございます。内容を確認のうえ、入力いただいたメールアドレスへご連絡いたします。</p><p>自動返信メールは送信されません。返信が届かない場合やお急ぎの場合は、下記の電話・メールからご連絡ください。</p></section>
+<section id="inquiry-success" hidden aria-labelledby="success-title"><h3 id="success-title" tabindex="-1">お問い合わせを受け付けました。</h3><p>ご相談ありがとうございます。内容を確認のうえ、入力いただいたメールアドレスへご連絡いたします。</p><p>返信が届かない場合やお急ぎの場合は、下記の電話・メールからご連絡ください。</p></section>
 <p class="inquiry-help">フォームが使えない場合は、<a href="mailto:s.mori@em-planning.co.jp">s.mori@em-planning.co.jp</a> または <a href="tel:07012696477">070-1269-6477</a> へご連絡ください。</p>
 </section>
 <section class="contact-first" aria-labelledby="contact-first-title">
@@ -97,7 +101,7 @@
 </section>
 <aside class="consultation-guide">
 <p class="section-label">BEFORE WE TALK</p><h2>うまく説明できなくても、大丈夫です。</h2>
-<p>「新規開拓が進まない」「営業管理を整えたい」「荷主直の仕事を増やしたい」。まずは、いちばん気になっていることをお聞かせください。</p>
+<p>「新規開拓が進まない」「営業管理を整えたい」「取引先を増やしたい」。まずは、いちばん気になっていることをお聞かせください。</p>
 <ol><li><strong>現状を伺う</strong><span>事業内容、営業体制、今困っていること。</span></li><li><strong>優先順位を整理する</strong><span>実行・戦略・管理のどこから着手するか。</span></li><li><strong>支援範囲をご相談する</strong><span>ご依頼内容に応じた進め方と費用をご案内します。</span></li></ol>
 <p>会社名・お名前・相談内容を添えていただくとスムーズです。顧客の個人情報や機密資料は、初回のご連絡には不要です。</p>
 <a href="price.html">料金・契約の考え方を見る →</a>　<a href="privacy.html">個人情報の取り扱い →</a>
@@ -169,7 +173,7 @@
 </div>
 </div>
 </footer>
-<script src="site.js?v=20260919-1">
+<script src="site.js?v=20261210-industries">
 </script>
 </body>
 </html>

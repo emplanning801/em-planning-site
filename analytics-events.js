@@ -26,8 +26,22 @@
       send("email_click", { contact_method: "email", link_location });
     } else if (href.startsWith("https://line.me/")) {
       send("line_click", { contact_method: "line", link_location });
+    } else if (href === '#consult' || href.endsWith('#inquiry-form') || link.hasAttribute('data-plan')) {
+      send('consultation_click', { link_location });
     } else if (/contact\.html(?:$|[?#])/.test(href)) {
       send("contact_page_click", { link_text: link.textContent.trim().slice(0, 80), link_location });
     }
   });
+  if ('IntersectionObserver' in window) {
+    const pricing = document.querySelector('[data-pricing]');
+    if (pricing) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          send('pricing_view', { section_id: 'plans' });
+          observer.disconnect();
+        }
+      }, { threshold: 0 });
+      observer.observe(pricing);
+    }
+  }
 })();

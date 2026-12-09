@@ -19,7 +19,7 @@ const path=location.pathname;
 const base=path.includes('/blog/')?'../':'';
 const current=path.split('/').pop()||'index.html';
 const navItems=[
-  ['index.html','ホーム'],['service.html','事業内容'],['solutions.html','課題別の支援'],
+  ['index.html','ホーム'],['service.html','事業内容'],['solutions.html','業種別の営業支援'],
   ['price.html','料金'],['about.html','私たちの考え'],['company.html','会社概要'],
   ['blog.html','コラム'],['contact.html','無料相談']
 ];
