@@ -3,7 +3,7 @@
   background: #0c283d;
   border-bottom: 5px solid #d57135;
   color: #fff;
-  padding-block: clamp(4rem, 8vw, 7.5rem);
+  padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 .intro-grid, .proof-grid {
   display: grid;
@@ -11,6 +11,12 @@
   align-items: center;
   gap: clamp(2.25rem, 6vw, 6rem);
 }
+.intro-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+.intro-heading {container-type: inline-size}
+.home-intro h1 span, .intro-details p span {display: block}
 .intro-label {
   color: #ffc498;
   font-size: 1rem;
@@ -21,7 +27,8 @@
   margin: 0;
   color: #fff;
   font-family: var(--serif);
-  font-size: clamp(2rem, 3.6vw, 3.6rem);
+  font-size: clamp(1.55rem, 3.3vw, 2.9rem);
+  font-size: clamp(1.35rem, 8.5cqi, 2.9rem);
   letter-spacing: 0;
   line-height: 1.45;
 }
@@ -29,8 +36,8 @@
   color: #f4f6f7;
   margin: 0;
   max-width: 34em;
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.95;
+  font-size: clamp(1rem, 1.48vw, 1.25rem);
+  line-height: 1.8;
 }
 .intro-actions {display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.65rem}
 .home-intro .intro-actions .btn {
@@ -107,7 +114,6 @@
   .intro-grid, .proof-grid, .teamwork-flow, .home-price-list {grid-template-columns: 1fr}
   .intro-grid, .proof-grid {gap: 1.2rem}
   .home-intro {padding-block: 2.5rem}
-  .home-intro h1 {font-size: clamp(1.63rem, 7.1vw, 2.8rem)}
   .intro-label {margin-bottom: .8rem}
   .intro-actions {margin-top: 1.2rem}
   .proof-person {grid-template-columns: 80px 1fr; gap: 1rem; padding-top: 1rem; border-top: 1px solid #c9d3d8}
