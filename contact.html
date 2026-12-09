@@ -8,8 +8,8 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>お問い合わせ｜株式会社EM PLANNING</title>
-<meta name="description" content="営業・事業課題のご相談はこちら。初回相談は無料です。">
+<title>営業支援の無料相談・お問い合わせ｜株式会社EM PLANNING</title>
+<meta name="description" content="新規開拓、商談、営業チームの案件管理に関する無料相談を受け付けています。ご希望をフォームでお知らせください。メール・電話・LINEでもご相談いただけます。">
 <link rel="stylesheet" href="styles.css?v=20260906-1">
 <link rel="stylesheet" href="brand-2026.css?v=20260919-1">
 <link rel="icon" href="logo-primary.jpg.JPG">
@@ -17,6 +17,11 @@
 <link rel="stylesheet" href="upgrade-20260918.css?v=20261024-1">
 <link rel="stylesheet" href="contact-form.css?v=20261210-service">
 <script defer src="contact-form.js?v=20261210-service"></script>
+<style>
+  #inquiry-heading {margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.45}
+  #contact-first-title {scroll-margin-top: 7rem}
+  .contact-first .btn {max-width: 100%; white-space: normal; overflow-wrap: anywhere}
+</style>
 </head>
 <body class="page-contact">
 <header class="site-header">
@@ -40,28 +45,13 @@
 </nav>
 </div>
 </header>
-<main>
-<section class="page-hero">
-<div class="container">
-<p class="kicker">CONTACT</p>
-<h1>お問い合わせ</h1>
-<p>営業代行のご依頼に限らず、戦略、組織、事業開発についてもお気軽にご相談ください。</p>
-</div>
-</section>
+<main id="main">
 <section class="section section-pale">
 <div class="container">
-<div class="section-head">
-<div class="section-label">FREE CONSULTATION</div>
-<div>
-<h2>まずは、現在の課題をお聞かせください。</h2>
-<p>相談内容が固まっていない段階でも構いません。無理な営業は行いません。</p>
-</div>
-</div>
 <div class="contact-grid">
 <section class="inquiry-panel" aria-labelledby="inquiry-heading">
-<p class="section-label">CONTACT FORM</p>
-<h2 id="inquiry-heading">営業の課題をお聞かせください。</h2>
-<p>初回相談は無料です。お問い合わせだけで契約や費用は発生しません。</p>
+<h1 id="inquiry-heading">営業支援の無料相談</h1>
+<p>新規開拓や商談など、いま相談したいことをお聞かせください。プランは未定でも構いません。担当者がメールでご連絡します。</p>
 <form id="inquiry-form" action="https://formspree.io/f/mbggbbpw" method="POST">
 <input type="hidden" name="_subject" value="【HPお問い合わせ】EM PLANNING">
 <div id="inquiry-fields">
@@ -76,7 +66,7 @@
 <label for="inquiry-support">希望する支援 <span class="optional-label">任意</span></label><select id="inquiry-support" name="support"><option value="">選択してください</option><option>新規開拓</option><option>商談対応</option><option>営業企画</option><option>チーム管理</option><option>未定</option></select>
 <label for="inquiry-plan">希望プラン <span class="optional-label">任意</span></label><select id="inquiry-plan" name="plan"><option value="">相談して決めたい</option><option value="trial">1か月トライアル（10万円・税別）</option><option value="sales">社外営業担当（30万円／月・税別）</option><option value="team">営業実務・チーム支援（50万円／月・税別）</option></select>
 <label for="inquiry-start">開始希望時期 <span class="optional-label">任意</span></label><input id="inquiry-start" name="start" maxlength="100" placeholder="例：来月以降、相談して決めたい"></details>
-<label for="inquiry-message">ご相談内容 <span class="required-label">必須</span></label><textarea id="inquiry-message" name="message" rows="7" required maxlength="5000" aria-describedby="inquiry-message-help" placeholder="現在困っていることや、相談したいことをお書きください。"></textarea><p id="inquiry-message-help" class="inquiry-help">5,000文字以内。顧客の個人情報や機密情報は入力しないでください。</p>
+<label for="inquiry-message">ご相談内容 <span class="required-label">必須</span></label><textarea id="inquiry-message" name="message" rows="7" required maxlength="5000" aria-describedby="inquiry-message-example inquiry-message-help"></textarea><p id="inquiry-message-example" class="inquiry-help">記入例：既存のお客様への対応で手いっぱいです。新しい取引先を探すところから、商談まで相談したいです。</p><p id="inquiry-message-help" class="inquiry-help">5,000文字以内。顧客の個人情報や機密情報は入力しないでください。</p>
 <p class="inquiry-help">送信にはFormspreeを利用します。入力内容は同サービスを通じて当社へ届き、米国等の国外で処理・保管される場合があります。詳しくは<a href="privacy.html#contact-form-privacy" target="_blank" rel="noopener">個人情報の取り扱い（別タブ）</a>をご確認ください。</p>
 <label class="inquiry-consent"><input type="checkbox" name="consent" value="個人情報の取り扱い・Formspree経由の送信に同意" required><span>個人情報の取り扱いと上記の送信方法を確認し、同意します。<span class="required-label">必須</span></span></label>
 <p class="inquiry-help">送信内容はご相談への対応に使用します。営業メール配信への同意としては扱いません。</p><button id="review-button" class="inquiry-primary" type="button" hidden>入力内容を確認する</button>
@@ -86,46 +76,23 @@
 <p id="inquiry-status" role="status" aria-live="polite"></p><p id="inquiry-error" role="alert" hidden></p>
 </form>
 <section id="inquiry-success" hidden aria-labelledby="success-title"><h3 id="success-title" tabindex="-1">お問い合わせを受け付けました。</h3><p>ご相談ありがとうございます。内容を確認のうえ、入力いただいたメールアドレスへご連絡いたします。</p><p>返信が届かない場合やお急ぎの場合は、下記の電話・メールからご連絡ください。</p></section>
-<p class="inquiry-help">フォームが使えない場合は、<a href="mailto:s.mori@em-planning.co.jp">s.mori@em-planning.co.jp</a> または <a href="tel:07012696477">070-1269-6477</a> へご連絡ください。</p>
+<p class="inquiry-help"><a href="#contact-first-title">メール・電話・LINEで相談する</a></p>
 </section>
 <section class="contact-first" aria-labelledby="contact-first-title">
-<h2 id="contact-first-title">ご都合のよい方法で、ご連絡ください。</h2>
-<p>まずは「営業について相談したい」のひと言から。詳細な資料は不要です。</p>
+<h2 id="contact-first-title">メール・電話・LINEでのご相談</h2>
 <div class="contact-first-actions">
-<a class="btn btn-orange" href="mailto:s.mori@em-planning.co.jp?subject=営業の無料相談&body=会社名：%0Aお名前：%0A相談したいこと：%0A">メールで無料相談</a>
-<a class="btn contact-secondary" href="https://line.me/ti/p/RzvX14AL9L">LINEで相談</a>
-<a class="btn contact-secondary" href="tel:0468747258">電話で相談</a>
+<a class="btn contact-secondary" href="mailto:s.mori@em-planning.co.jp?subject=営業の無料相談">メール：s.mori@em-planning.co.jp</a>
+<a class="btn contact-secondary" href="tel:0468747258">代表電話：046-874-7258</a>
+<a class="btn contact-secondary" href="tel:07012696477">担当者直通：070-1269-6477</a>
+<a class="btn contact-secondary" href="https://line.me/ti/p/RzvX14AL9L">LINEで相談する</a>
 </div>
-<p class="consultation-note">メールボタンはお使いのメールアプリを開きます。開かない場合は、下記アドレスへ直接お送りください。</p>
-<p><a href="mailto:s.mori@em-planning.co.jp">s.mori@em-planning.co.jp</a></p>
 </section>
 <aside class="consultation-guide">
-<p class="section-label">BEFORE WE TALK</p><h2>うまく説明できなくても、大丈夫です。</h2>
-<p>「新規開拓が進まない」「営業管理を整えたい」「取引先を増やしたい」。まずは、いちばん気になっていることをお聞かせください。</p>
+<h2>初回の相談でお話しすること</h2>
 <ol><li><strong>現状を伺う</strong><span>事業内容、営業体制、今困っていること。</span></li><li><strong>優先順位を整理する</strong><span>実行・戦略・管理のどこから着手するか。</span></li><li><strong>支援範囲をご相談する</strong><span>ご依頼内容に応じた進め方と費用をご案内します。</span></li></ol>
-<p>会社名・お名前・相談内容を添えていただくとスムーズです。顧客の個人情報や機密資料は、初回のご連絡には不要です。</p>
+
 <a href="price.html">料金・契約の考え方を見る →</a>　<a href="privacy.html">個人情報の取り扱い →</a>
 </aside>
-<a class="contact-card" href="https://line.me/ti/p/RzvX14AL9L">
-<span class="label">LINE</span>
-<strong>LINEで無料相談</strong>
-<p>スマートフォンから気軽にご連絡いただけます。</p>
-</a>
-<a class="contact-card" href="mailto:s.mori@em-planning.co.jp?subject=【ホームページからのご相談】">
-<span class="label">E-MAIL</span>
-<strong>メールで相談</strong>
-<p>s.mori@em-planning.co.jp</p>
-</a>
-<a class="contact-card" href="tel:0468747258">
-<span class="label">TELEPHONE</span>
-<strong>046-874-7258</strong>
-<p>お電話でのお問い合わせ</p>
-</a>
-<a class="contact-card" href="tel:07012696477">
-<span class="label">MOBILE</span>
-<strong>070-1269-6477</strong>
-<p>担当者直通</p>
-</a>
 <a class="contact-card" href="https://www.instagram.com/em_planning801/" target="_blank" rel="noopener noreferrer">
 <span class="label">INSTAGRAM</span>
 <strong>@em_planning801</strong>

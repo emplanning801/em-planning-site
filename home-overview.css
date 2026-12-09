@@ -1,0 +1,121 @@
+/* Home page only. */
+.home-intro {
+  background: #0c283d;
+  border-bottom: 5px solid #d57135;
+  color: #fff;
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+.intro-grid, .proof-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(2.25rem, 6vw, 6rem);
+}
+.intro-label {
+  color: #ffc498;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 1.1rem;
+}
+.home-intro h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+.intro-details p {
+  color: #f4f6f7;
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.95;
+}
+.intro-actions {display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.65rem}
+.home-intro .intro-actions .btn {
+  clip-path: none;
+  min-height: 48px;
+  padding: .75rem 1.1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.home-intro .btn-outline {background: transparent; color: #fff; border: 1px solid #b1c0ca}
+.home-proof {padding-block: clamp(2rem, 5vw, 4.5rem); background: #fbfaf7; color: #153044}
+.proof-record h2, .home-process h2, .home-prices h2 {
+  margin: 0 0 .85rem;
+  font-family: var(--serif);
+  color: #112d41;
+  font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+  line-height: 1.45;
+}
+.proof-record h2 br {display: none}
+.proof-record p, .proof-person p, .home-process p, .home-prices p, .home-price-list dd {
+  color: #324d60;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  margin: .6rem 0;
+}
+.proof-person {
+  display: grid;
+  grid-template-columns: minmax(76px, 108px) 1fr;
+  align-items: center;
+  gap: 1.3rem;
+}
+.proof-person img {width: 100%; height: auto; border: 1px solid #e0e3df}
+.proof-person h3 {font-size: 1.4rem; color: #112d41; margin: 0; line-height: 1.5}
+.proof-person h3 small {font-size: .93rem; font-weight: 500}
+.proof-person a, .home-text-link {
+  color: #163d58;
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  padding-block: .35rem;
+}
+.page-home .growth-entry {padding-block: clamp(2.5rem, 5.5vw, 5rem)}
+.page-home .growth-entry h2 {margin-top: 0}
+.page-home .growth-entry h3 {margin-top: 0}
+.home-process, .home-prices {padding-block: clamp(2.75rem, 5.5vw, 5.25rem)}
+.home-process {background: #fff}
+.teamwork-flow, .home-price-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 3.5vw, 3rem);
+  margin: 1.7rem 0 1rem;
+  padding: 0;
+}
+.teamwork-flow {list-style: none; counter-reset: work}
+.teamwork-flow li {counter-increment: work; border-top: 2px solid #cf7139; padding-top: .9rem}
+.teamwork-flow li::before {
+  content: counter(work, decimal-leading-zero);
+  display: block;
+  color: #9d471c;
+  font-weight: 700;
+  margin-bottom: .6rem;
+}
+.teamwork-flow strong, .home-price-list dt {font-weight: 700; font-size: 1.2rem; color: #153044}
+.home-prices {background: #f3f6f7}
+.home-price-list > div {border-top: 1px solid #91a7b3; padding-top: 1rem}
+.home-price-list strong {font-size: 1.35rem; color: #102d43; white-space: nowrap}
+.page-home :is(.intro-actions a, .proof-person a, .home-text-link):focus-visible {
+  outline: 3px solid #db742f;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .intro-grid, .proof-grid, .teamwork-flow, .home-price-list {grid-template-columns: 1fr}
+  .intro-grid, .proof-grid {gap: 1.2rem}
+  .home-intro {padding-block: 2.5rem}
+  .home-intro h1 {font-size: clamp(1.63rem, 7.1vw, 2.8rem)}
+  .intro-label {margin-bottom: .8rem}
+  .intro-actions {margin-top: 1.2rem}
+  .proof-person {grid-template-columns: 80px 1fr; gap: 1rem; padding-top: 1rem; border-top: 1px solid #c9d3d8}
+}
+@media (max-width: 480px) {
+  .intro-actions {display: grid; grid-template-columns: .9fr 1.2fr}
+  .home-intro .intro-actions .btn {padding-inline: .35rem}
+  .proof-record h2 {font-size: 1.4rem}
+  .proof-person h3 {font-size: 1.2rem}
+  .proof-person p, .proof-record p {font-size: 1rem}
+}
