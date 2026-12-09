@@ -119,8 +119,14 @@
   .proof-person {grid-template-columns: 80px 1fr; gap: 1rem; padding-top: 1rem; border-top: 1px solid #c9d3d8}
 }
 @media (max-width: 480px) {
-  .intro-actions {display: grid; grid-template-columns: .9fr 1.2fr}
-  .home-intro .intro-actions .btn {padding-inline: .35rem}
+  .intro-actions {display: flex; flex-wrap: wrap}
+  .home-intro .intro-actions .btn {
+    width: auto;
+    max-width: 100%;
+    flex: 1 1 max-content;
+    padding-inline: .5rem;
+    letter-spacing: normal;
+  }
   .proof-record h2 {font-size: 1.4rem}
   .proof-person h3 {font-size: 1.2rem}
   .proof-person p, .proof-record p {font-size: 1rem}
