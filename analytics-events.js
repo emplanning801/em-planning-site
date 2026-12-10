@@ -1,43 +1,87 @@
 (() => {
+  "use strict";
+  if (window.emAnalyticsEventsInitialized) return;
+  window.emAnalyticsEventsInitialized = true;
+
+  // Only these campaign labels may leave the browser. Never persist a URL,
+  // referrer, arbitrary query value, email address, or contact-form content.
+  const campaignValues = {
+    utm_source: ["em_sales", "line", "instagram", "facebook"],
+    utm_medium: ["email", "social"],
+    utm_campaign: ["manufacturing_initial", "logistics_initial", "online_consultation"],
+  };
+  const campaignKey = "em_campaign_attribution_v1";
+  const sanitizeCampaign = (value) => {
+    const clean = {};
+    for (const [key, allowed] of Object.entries(campaignValues)) {
+      if (value && allowed.includes(value[key])) clean[key] = value[key];
+    }
+    return clean.utm_source && clean.utm_medium ? clean : {};
+  };
+  let campaign = {};
+  try {
+    campaign = sanitizeCampaign(JSON.parse(sessionStorage.getItem(campaignKey) || "null"));
+  } catch (_) { /* Storage may be unavailable in private browsing. */ }
+  const query = new URLSearchParams(window.location.search);
+  const incoming = sanitizeCampaign(Object.fromEntries(
+    Object.keys(campaignValues).map(key => [key, query.get(key)])
+  ));
+  if (incoming.utm_source) {
+    campaign = incoming;
+    try { sessionStorage.setItem(campaignKey, JSON.stringify(campaign)); } catch (_) {}
+  }
+  window.emCampaignAttribution = campaign;
+
   const send = (name, parameters = {}) => {
     if (typeof window.gtag !== "function") return;
-    window.gtag("event", name, {
-      page_path: window.location.pathname,
-      ...parameters,
-    });
+    try {
+      window.gtag("event", name, {
+        page_path: window.location.pathname,
+        ...parameters,
+      });
+    } catch (_) { /* Analytics must never prevent navigation or an inquiry. */ }
   };
 
+  const bookingUrl = "https://timerex.net/s/em.planning801_031e/280def43";
   document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href]");
+    const link = event.target.closest && event.target.closest("a[href]");
     if (!link) return;
-
     const href = link.getAttribute("href") || "";
-    // Fixed labels only: never send message bodies or contact details.
+    let url;
+    try { url = new URL(href, window.location.href); } catch (_) { return; }
+    const onlineSection = url.origin === window.location.origin && url.hash === "#online-consultation";
+    const externalBooking = !url.search && !url.hash && url.href.replace(/\/$/, "") === bookingUrl;
     const link_location = link.closest("[data-consultation]") ? "article_intro"
       : link.closest(".article-cta") ? "article_end"
       : link.closest("header") ? "header"
       : link.closest("footer") ? "footer" : "content";
-    if (href.startsWith("tel:")) {
-      send("phone_click", {
-        contact_method: href.includes("07012696477") ? "mobile" : "office",
+    if (externalBooking || onlineSection) {
+      // A click is not a completed booking. Keep the steps distinguishable.
+      send("booking_click", {
+        cta_id: "online_consultation",
+        booking_step: externalBooking ? "external_calendar" : "consultation_section",
         link_location,
       });
+    } else if (href.startsWith("tel:")) {
+      const method = href.includes("07012696477") ? "mobile" : "office";
+      send("phone_click", { contact_method: method, cta_id: `phone_${method}`, link_location });
     } else if (href.startsWith("mailto:")) {
-      send("email_click", { contact_method: "email", link_location });
+      send("email_click", { contact_method: "email", cta_id: "email", link_location });
     } else if (href.startsWith("https://line.me/")) {
-      send("line_click", { contact_method: "line", link_location });
-    } else if (href === '#consult' || href.endsWith('#inquiry-form') || link.hasAttribute('data-plan')) {
-      send('consultation_click', { link_location });
+      send("line_click", { contact_method: "line", cta_id: "line", link_location });
+    } else if (href === "#consult" || href.endsWith("#inquiry-form") || link.hasAttribute("data-plan")) {
+      send("consultation_click", { cta_id: "inquiry_form", link_location });
     } else if (/contact\.html(?:$|[?#])/.test(href)) {
-      send("contact_page_click", { link_text: link.textContent.trim().slice(0, 80), link_location });
+      // Retain the legacy parameter, with a fixed label instead of DOM text.
+      send("contact_page_click", { link_text: "お問い合わせ", cta_id: "contact_page", link_location });
     }
   });
-  if ('IntersectionObserver' in window) {
-    const pricing = document.querySelector('[data-pricing]');
+  if ("IntersectionObserver" in window) {
+    const pricing = document.querySelector("[data-pricing]");
     if (pricing) {
       const observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) {
-          send('pricing_view', { section_id: 'plans' });
+          send("pricing_view", { section_id: "plans" });
           observer.disconnect();
         }
       }, { threshold: 0 });

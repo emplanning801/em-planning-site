@@ -21,13 +21,13 @@ const current=path.split('/').pop()||'index.html';
 const navItems=[
   ['index.html','ホーム'],['service.html','事業内容'],['solutions.html','業種別の営業支援'],
   ['price.html','料金'],['about.html','私たちの考え'],['company.html','会社概要'],
-  ['blog.html','コラム'],['contact.html','無料相談']
+  ['blog.html','コラム'],['contact.html','オンライン相談']
 ];
 document.querySelectorAll('.nav').forEach(nav=>{
   nav.innerHTML=navItems.map(([href,label])=>{
     const active=(current===href)||(current==='sales-support.html'&&href==='service.html')||(path.includes('/blog/')&&href==='blog.html');
     const classes=href==='contact.html'?' class="nav-cta"':'';
-    return `<a${classes}${active?' aria-current="page"':''} href="${base}${href}">${label}</a>`;
+    return `<a${classes}${active?' aria-current="page"':''} href="${base}${href}${href==='contact.html'?'#online-consultation':''}">${label}</a>`;
   }).join('');
 });
 document.querySelectorAll('.footer-nav').forEach(nav=>{

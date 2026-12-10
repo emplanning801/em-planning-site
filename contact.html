@@ -4,7 +4,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y7NQBYMKG2">
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date);gtag("config","G-Y7NQBYMKG2");</script>
-<script defer src="analytics-events.js">
+<script defer src="analytics-events.js?v=20261210-conversion">
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,12 +16,13 @@
 <link rel="canonical" href="https://em-planning.co.jp/contact.html">
 <link rel="stylesheet" href="upgrade-20260918.css?v=20261024-1">
 <link rel="stylesheet" href="contact-form.css?v=20261210-service">
-<script defer src="contact-form.js?v=20261210-service"></script>
+<script defer src="contact-form.js?v=20261210-conversion"></script>
 <style>
   #inquiry-heading {margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.45}
   #contact-first-title {scroll-margin-top: 7rem}
   .contact-first .btn {max-width: 100%; white-space: normal; overflow-wrap: anywhere}
 </style>
+<link rel="stylesheet" href="consultation.css?v=20261210-1">
 </head>
 <body class="page-contact">
 <header class="site-header">
@@ -46,11 +47,20 @@
 </div>
 </header>
 <main id="main">
+<section class="online-consultation" id="online-consultation" aria-labelledby="online-consultation-title">
+<div class="container"><p class="eyebrow">初回の無料相談</p><h1 id="online-consultation-title">まずはオンラインで、<br>営業のお困りごとをお聞かせください。</h1>
+<p class="online-intro">「新しい取引先を増やしたい」「見積もりの後が続かない」「社長の営業負担を減らしたい」。まだ依頼内容が決まっていなくても構いません。代表の森が現状を伺い、外部に任せる価値がある業務を一緒に整理します。</p>
+<ol class="consultation-topics"><li><strong>現状と課題</strong><span>今の営業体制、増やしたい取引、止まっている工程を伺います。</span></li><li><strong>期待するメリット</strong><span>商談機会、条件の改善、社内の負担軽減など、何を変えたいか確認します。</span></li><li><strong>支援範囲と判断材料</strong><span>優先する仕事と、費用に見合うか確かめる指標を整理します。</span></li></ol>
+<div class="consultation-options"><div><h2>短時間で、まず課題を話したい方</h2><p>30分のオンラインヒアリングをご希望の場合は、フォームからお申し込みください。担当者から日程をご相談します。</p><a class="btn btn-orange" href="contact.html?consult=online30#inquiry-form">30分のヒアリングを申し込む</a></div>
+<div><h2>空いている日時から選びたい方</h2><p>既存のTimeRexで日程を選べます。現在の予約枠は<strong>60分</strong>です。ご都合に合う枠がない場合は、フォームでご相談ください。</p><button type="button" class="btn btn-outline" id="booking-load" hidden>空き日時を表示する（60分枠）</button><p><a href="https://timerex.net/s/em.planning801_031e/280def43/" target="_blank" rel="noopener">別画面で予約ページを開く →</a></p></div></div>
+<p class="consultation-note">ご相談だけで契約が決まることはありません。予約にはTimeRexを使用します。<a href="privacy.html#booking-privacy">予約時の情報の取り扱い</a></p>
+<div id="booking-region" hidden><p id="booking-status" role="status">カレンダーを読み込んでいます。</p><div id="timerex_calendar" data-url="https://timerex.net/s/em.planning801_031e/280def43"></div><p class="consultation-note">日程・入力内容を確認し、TimeRexの最終操作を行うと予約が確定します。表示できない場合は、上の「別画面で予約ページを開く」をご利用ください。</p></div>
+</div></section>
 <section class="section section-pale">
 <div class="container">
 <div class="contact-grid">
 <section class="inquiry-panel" aria-labelledby="inquiry-heading">
-<h1 id="inquiry-heading">営業支援の無料相談</h1>
+<h2 id="inquiry-heading">フォームで無料相談を申し込む</h2>
 <p>新規開拓や商談など、いま相談したいことをお聞かせください。プランは未定でも構いません。担当者がメールでご連絡します。</p>
 <form id="inquiry-form" action="https://formspree.io/f/mbggbbpw" method="POST">
 <input type="hidden" name="_subject" value="【HPお問い合わせ】EM PLANNING">
@@ -60,6 +70,7 @@
 <div><label for="inquiry-company">会社名 <span class="required-label">必須</span></label><input id="inquiry-company" name="company" autocomplete="organization" required maxlength="150"></div>
 </div>
 <label for="inquiry-email">メールアドレス <span class="required-label">必須</span></label><input id="inquiry-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="inquiry-email-help"><p id="inquiry-email-help" class="inquiry-help">ご返信先のメールアドレスを入力してください。</p>
+<label for="inquiry-consultation">相談方法 <span class="optional-label">任意</span></label><select id="inquiry-consultation" name="consultation"><option value="">まずはメールで相談したい</option><option value="online30">30分のオンラインヒアリングを希望</option></select><p class="inquiry-help">30分のヒアリングは、受付後にメールで日程を調整します。このフォームの送信だけでは予約は確定しません。</p>
 <label for="inquiry-phone">電話番号 <span class="optional-label">任意</span></label><input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
 <details class="optional-fields"><summary>希望・業種などを追加する（任意）</summary>
 <label for="inquiry-industry">業種 <span class="optional-label">任意</span></label><input id="inquiry-industry" name="industry" maxlength="100" placeholder="例：製造業">
@@ -140,7 +151,8 @@
 </div>
 </div>
 </footer>
-<script src="site.js?v=20261210-industries">
+<script src="site.js?v=20261210-conversion">
 </script>
+<script defer src="booking.js?v=20261210-1"></script>
 </body>
 </html>
