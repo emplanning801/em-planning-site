@@ -25,6 +25,22 @@
 <link rel="stylesheet" href="home-overview.css?v=20261210-4">
 <link rel="stylesheet" href="consultation.css?v=20261210-1">
 <link rel="stylesheet" href="home-pv.css?v=20261217-1">
+<style>
+.hero-result{min-width:0;container-type:inline-size}
+.hero-case{background:#fffaf0;color:#102c40;border-radius:12px;padding:clamp(18px,5.5cqi,34px)}
+.hero-sector{display:flex;align-items:center;gap:10px;font-size:15px;color:#993d0b;font-weight:700;letter-spacing:.05em}
+.hero-sector::before{content:"";width:25px;height:3px;background:#d46421}
+.hero-case h2{font-size:clamp(19px,5.14cqi,31px);font-weight:700;color:#0c283d;line-height:1.45;letter-spacing:.01em;margin:12px 0 20px}
+.hero-case h2 span{display:block}
+.hero-rep{display:flex;align-items:center;gap:clamp(12px,3cqi,18px);border-top:1px solid #dcd5c8;padding-top:18px;font-size:clamp(14px,3cqi,16px);line-height:1.6}
+.hero-rep img{width:clamp(56px,14cqi,76px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.hero-rep span{display:inline-block}
+.hero-rep strong{display:block;font-size:clamp(17px,4cqi,21px);margin-bottom:3px}
+.hero-result .pv-cover{display:flex;align-items:center;gap:clamp(8px,3cqi,18px);margin-top:14px;padding:10px 3.5% 10px 10px;border-radius:10px;border:1px solid #79909f;background:#17394f;color:white;aspect-ratio:auto;box-shadow:none;font-weight:700;font-size:clamp(14px,4.6cqi,19px);line-height:1.5;letter-spacing:0;container-type:normal}
+.hero-result .pv-cover::before{display:none}
+.hero-result .pv-cover img{position:static;z-index:auto;width:23%;max-width:108px;aspect-ratio:16/9;height:auto;border-radius:5px}
+.hero-result .pv-icon{margin-left:auto;flex:none;width:clamp(30px,9cqi,43px)}
+</style>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">本文へ</a>
@@ -62,19 +78,26 @@
       <p><span>新規開拓から商談・条件交渉まで担当。</span><span>貴社専用のワークボードに記録し、</span><span>案件の進捗と次の一手を共有します。</span></p>
       <p class="consultation-lead">何を任せるか、代表の森と相談できます。</p>
       <div class="intro-actions">
-        <a class="btn btn-orange" href="contact.html#online-consultation">オンラインで相談する</a>
+        <a class="btn btn-orange" href="contact.html#online-consultation">無料で営業の相談をする</a>
         <a class="btn btn-outline" href="#sales-choices">営業社員の雇用・外注を比較</a>
       </div>
     </div>
     </div>
-    <a class="pv-cover" href="sales-pv.mp4" aria-label="営業支援って、何をするの？ 40秒の紹介動画を音声付きで再生">
-      <img src="sales-pv.webp" alt="" width="1280" height="720" fetchpriority="high">
-      <span class="pv-poster">
-        <span class="pv-tag">はじめての方へ</span>
-        <strong>営業支援って、<br>何をするの？</strong>
-        <span class="pv-play"><span class="pv-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg></span>動画を見る<span class="pv-time">40秒</span></span>
-      </span>
-    </a>
+    <div class="hero-result">
+      <div class="hero-case">
+        <div class="hero-sector">営業支援実績｜製造業</div>
+        <h2><span>プロテイン・サプリメント</span><span>分野の大手企業との</span><span>契約締結を支援</span></h2>
+        <div class="hero-rep">
+          <img src="IMG_8996.jpeg" width="72" height="72" alt="代表 森 慎二">
+          <div><strong>代表　森 慎二</strong><div><span>何を任せるか、</span><span>森と直接相談できます。</span></div></div>
+        </div>
+      </div>
+      <a class="pv-cover" href="sales-pv.mp4" aria-label="40秒でわかる営業支援を音声付きで再生">
+        <img src="sales-pv.webp" alt="" width="1280" height="720">
+        <span>40秒でわかる営業支援</span>
+        <span class="pv-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg></span>
+      </a>
+    </div>
   </div>
 </section>
 <dialog class="pv-screen" aria-labelledby="pv-caption">
