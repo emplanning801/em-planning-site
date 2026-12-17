@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="upgrade-20260918.css?v=20261024-1">
 <link rel="stylesheet" href="home-overview.css?v=20261210-4">
 <link rel="stylesheet" href="consultation.css?v=20261210-1">
+<link rel="stylesheet" href="home-pv.css?v=20261217-1">
 </head>
 <body class="page-home">
 <a class="skip" href="#main">本文へ</a>
@@ -50,22 +51,37 @@
 </div>
 </header>
 <main id="main">
-<section class="home-intro" aria-labelledby="home-intro-title">
+<section class="home-intro with-pv" aria-labelledby="home-intro-title">
   <div class="container intro-grid">
+    <div class="pv-copy">
     <div class="intro-heading">
       <p class="intro-label">法人向け営業支援・営業代行</p>
       <h1 id="home-intro-title"><span>受注目標を追う、</span><span>貴社の社外営業担当。</span></h1>
     </div>
     <div class="intro-details">
       <p><span>新規開拓から商談・条件交渉まで担当。</span><span>貴社専用のワークボードに記録し、</span><span>案件の進捗と次の一手を共有します。</span></p>
-      <p class="consultation-lead">「何を任せると効果が出るか」から、代表の森と整理できます。</p>
+      <p class="consultation-lead">何を任せるか、代表の森と相談できます。</p>
       <div class="intro-actions">
-        <a class="btn btn-orange" href="contact.html#online-consultation">オンラインで営業課題を相談する</a>
+        <a class="btn btn-orange" href="contact.html#online-consultation">オンラインで相談する</a>
         <a class="btn btn-outline" href="#sales-choices">営業社員の雇用・外注を比較</a>
       </div>
     </div>
+    </div>
+    <a class="pv-cover" href="sales-pv.mp4" aria-label="営業支援って、何をするの？ 40秒の紹介動画を音声付きで再生">
+      <img src="sales-pv.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <span class="pv-poster">
+        <span class="pv-tag">はじめての方へ</span>
+        <strong>営業支援って、<br>何をするの？</strong>
+        <span class="pv-play"><span class="pv-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg></span>動画を見る<span class="pv-time">40秒</span></span>
+      </span>
+    </a>
   </div>
 </section>
+<dialog class="pv-screen" aria-labelledby="pv-caption">
+  <div class="pv-bar"><span id="pv-caption">40秒でわかる営業支援</span><button type="button" autofocus class="pv-close">閉じる <span aria-hidden="true">×</span></button></div>
+  <video controls playsinline preload="none" aria-label="EM PLANNINGの営業支援を手作りジャムの販売例で紹介"></video>
+  <p hidden class="pv-error">動画を再生できない場合は、<a href="sales-pv.mp4">動画ファイルを開く</a> からお試しください。</p>
+</dialog>
 
 <section class="home-proof" aria-labelledby="home-proof-title">
   <div class="container proof-grid">
@@ -240,5 +256,6 @@
 <script defer src="hiring-cost.js?v=20261210-1"></script>
 <script src="site.js?v=20261210-conversion">
 </script>
+<script src="home-pv.js?v=20261217-1"></script>
 </body>
 </html>
