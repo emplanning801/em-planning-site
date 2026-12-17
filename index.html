@@ -40,6 +40,19 @@
 .hero-result .pv-cover::before{display:none}
 .hero-result .pv-cover img{position:static;z-index:auto;width:23%;max-width:108px;aspect-ratio:16/9;height:auto;border-radius:5px}
 .hero-result .pv-icon{margin-left:auto;flex:none;width:clamp(30px,9cqi,43px)}
+#manufacturing-case{margin:12px 0 18px;border:1px solid #d1dadf;border-radius:8px;background:white;color:#102e40;scroll-margin-top:112px}
+#manufacturing-case summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:12px 18px;font-weight:700;cursor:pointer;line-height:1.6}
+#manufacturing-case summary::-webkit-details-marker{display:none}
+#manufacturing-case summary span::after{content:"＋";color:#a6430e;font-size:20px}
+#manufacturing-case[open] summary span::after{content:"−"}
+#manufacturing-case .case-inner{border-top:1px solid #d1dadf;padding:18px;line-height:1.75;font-size:16px}
+#manufacturing-case h3{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.5}
+#manufacturing-case dl{margin:14px 0 20px}
+#manufacturing-case dt{margin:14px 0 2px;font-weight:700;color:#963e10}
+#manufacturing-case dd{margin:0}
+#manufacturing-case a{display:block;border-radius:4px;padding:12px 4px;text-align:center;font-weight:700;background:#ae460e;color:white}
+#manufacturing-case :is(a,summary):focus-visible{outline:3px solid #126a99;outline-offset:3px}
+@media(max-width:900px){.home-proof:has(#manufacturing-case[open]) .proof-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="page-home">
@@ -111,6 +124,21 @@
     <div class="proof-record">
       <h2 id="home-proof-title">EM PLANNINGの<br>営業支援実績</h2>
       <p>開業から1年未満の製造業の企業を支援し、プロテイン・サプリメント分野の大手企業との契約締結につなげました。</p>
+      <details id="manufacturing-case">
+        <summary>事例を読む<span aria-hidden="true"></span></summary>
+        <div class="case-inner">
+          <h3>食品パッケージの販路開拓</h3>
+          <dl>
+            <dt>課題</dt>
+            <dd>食品パッケージの新たな取引先を開拓したい。</dd>
+            <dt>EMが担当したこと</dt>
+            <dd>見込み先への提案・商談から、見積もり後のフォロー、受注までの進捗管理を担当しました。</dd>
+            <dt>結果</dt>
+            <dd>プロテイン・サプリメント分野の大手企業との契約締結につながりました。</dd>
+          </dl>
+          <a href="contact.html?entry=case#inquiry-form">無料で営業の相談をする</a>
+        </div>
+      </details>
       <p>運送業では、一般貨物事業や軽貨物マッチングサービスを立ち上げた代表の森が、車格や空車時間に合う取引先の探し方をご一緒に考えます。</p>
       <p><a class="home-text-link" href="contact.html?entry=case#inquiry-form">自社に合う開拓先を無料で相談する →</a></p>
       <a class="home-text-link" href="blog/manufacturing-sales-outsourcing.html">製造業の販路開拓で任せられる仕事を読む →</a>
