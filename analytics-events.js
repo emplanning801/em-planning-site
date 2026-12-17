@@ -42,6 +42,10 @@
     } catch (_) { /* Analytics must never prevent navigation or an inquiry. */ }
   };
 
+  if (incoming.utm_source === "em_sales" && incoming.utm_medium === "email" &&
+      ["manufacturing_initial","logistics_initial"].includes(incoming.utm_campaign)) {
+    send("sales_email_visit", { sales_industry: incoming.utm_campaign.split("_")[0] });
+  }
   const bookingUrl = "https://timerex.net/s/em.planning801_031e/280def43";
   document.addEventListener("click", (event) => {
     const link = event.target.closest && event.target.closest("a[href]");
@@ -70,7 +74,8 @@
     } else if (href.startsWith("https://line.me/")) {
       send("line_click", { contact_method: "line", cta_id: "line", link_location });
     } else if (href === "#consult" || href.endsWith("#inquiry-form") || link.hasAttribute("data-plan")) {
-      send("consultation_click", { cta_id: "inquiry_form", link_location });
+      const entry = url.searchParams.get("entry");
+      send("consultation_click", { cta_id: ["case","price","sales","team","trial"].includes(entry) ? entry : "inquiry_form", link_location });
     } else if (/contact\.html(?:$|[?#])/.test(href)) {
       // Retain the legacy parameter, with a fixed label instead of DOM text.
       send("contact_page_click", { link_text: "お問い合わせ", cta_id: "contact_page", link_location });

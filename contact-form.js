@@ -6,12 +6,30 @@
   if (form.dataset.emInquiryInitialized) return;
   form.dataset.emInquiryInitialized = "true";
 
+  const entry = new URLSearchParams(location.search).get("entry");
+  const sourceInfo = {};
+  if (["case","price","sales","team","trial"].includes(entry)) {
+    sourceInfo.cta_id = entry;
+    const field = document.createElement("input");
+    field.type = "hidden";
+    field.name = "consultation_entry";
+    field.value = entry;
+    form.append(field);
+    const message = document.getElementById("inquiry-message");
+    if (message) message.placeholder = entry === "case" ? "例：自社の設備を活かせる新しい取引先を探したいです。" : "例：新規開拓を任せる場合の月額と対応範囲を教えてください。";
+  }
+  const attribution = window.emCampaignAttribution || {};
+  if (attribution.utm_source === "em_sales" && attribution.utm_medium === "email" &&
+      ["manufacturing_initial","logistics_initial"].includes(attribution.utm_campaign)) {
+    sourceInfo.sales_industry = attribution.utm_campaign.split("_")[0];
+  }
   const track = (name, parameters = {}) => {
     if (typeof window.gtag !== "function") return;
     try {
       window.gtag("event", name, {
         form_id: "em_contact",
         contact_method: "form",
+        ...sourceInfo,
         ...parameters,
       });
     } catch (_) { /* Analytics must not interrupt the inquiry. */ }
@@ -174,6 +192,14 @@
         return;
       }
 
+      if (response.redirected || response.status === 202 ||
+          (response.headers && !(response.headers.get("content-type") || "").includes("application/json"))) {
+        throw new Error("Unconfirmed response");
+      }
+      if (response.json) {
+        const result = await response.json();
+        if (!result || result.ok === false || (result.ok !== true && !result.next) || result.error || result.errors?.length) throw new Error("Unconfirmed response");
+      }
       completed = true;
       reviewing = false;
       review.hidden = true;
