@@ -55,6 +55,20 @@
 #manufacturing-case :is(a,summary):focus-visible{outline:3px solid #126a99;outline-offset:3px}
 @media(max-width:900px){.home-proof:has(#manufacturing-case[open]) .proof-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.em-compare-film{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:clamp(24px,4vw,60px);padding:clamp(20px,3vw,38px);background:#edf4f8;border-radius:12px;margin:32px 0}
+.em-compare-film .film-cover{position:relative;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;box-shadow:0 5px 18px #102b4320}
+.em-compare-film img{display:block;width:100%;height:auto}
+.em-compare-film .film-cover:after{content:"";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:#b64504 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath fill='white' d='M22 16L40 28L22 40Z'/%3E%3C/svg%3E");box-shadow:0 0 0 3px white}
+.em-compare-film h3{font-size:clamp(1.3rem,2vw,1.85rem);text-wrap:balance}
+.em-compare-film .film-link{display:block;background:none;padding:8px 0;margin:0 0 16px;color:#123653;cursor:pointer;line-height:1.6;font:inherit;font-weight:bold;text-decoration:underline;text-underline-offset:5px;border:0;text-align:left}
+.em-compare-film .btn{white-space:normal;line-height:1.6;height:auto;text-align:center}
+#em-compare-player{margin:auto;border:0;border-radius:10px;background:#081e31;color:white;padding:0;max-width:95vw;max-height:96vh}
+#em-compare-player::backdrop{background:#031422de}
+#em-compare-player button{display:block;margin-left:auto;height:44px;padding:0 16px;background:none;border:none;color:white;font:inherit;cursor:pointer}
+#em-compare-player video{display:block;width:min(94vw,calc(52vh - 27px));width:min(94vw,calc(52dvh - 27px));height:auto;aspect-ratio:9/16}
+@media(max-width:700px){.em-compare-film h3 span,.em-compare-film .film-link span{display:block}.em-compare-film .btn span{display:inline-block}.em-compare-film .btn.btn-orange{display:block}.em-compare-film{display:flex;flex-direction:column;gap:16px;padding:20px 12px;text-align:center}.em-compare-film .film-cover{width:153px}.em-compare-film .film-link{margin-inline:auto;text-align:center}.em-compare-film .btn{width:100%;padding:14px 6px;font-size:1rem}}
+</style>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">本文へ</a>
@@ -189,6 +203,36 @@
       </article>
     </div>
     <p class="choices-note">営業代行・営業支援の担当範囲は契約によって異なります。EMでは任せたい工程を事前にすり合わせ、価格と契約条件は貴社が最終承認します。</p>
+    <div class="em-compare-film">
+      <button class="film-cover" type="button" aria-label="営業支援の比較動画を再生（60秒）" aria-haspopup="dialog" aria-controls="em-compare-player"><img src="em-sales-comparison-20261218.webp" width="450" height="800" loading="lazy" alt=""></button>
+      <div>
+        <h3>アポイントを取った。<span>その先は、誰がやりますか？</span></h3>
+        <p>商談・提案・条件交渉・クロージング・案件管理まで。<br>EM PLANNINGが担う営業実務を、60秒でご紹介します。</p>
+        <button class="film-link" type="button" aria-haspopup="dialog" aria-controls="em-compare-player">▶ 動画で見る <span>EM PLANNINGの営業支援</span></button>
+        <a class="btn btn-orange" href="contact.html?entry=trial&amp;plan=trial#inquiry-form">1か月の営業トライアルを<span>相談する</span></a>
+      </div>
+    </div>
+    <dialog id="em-compare-player" aria-label="EM PLANNINGの営業支援（60秒）">
+      <button type="button" autofocus>閉じる ×</button>
+      <video controls playsinline preload="none" aria-label="アポ獲得型とEM PLANNINGの営業支援、自社雇用との違い" data-src="em-sales-comparison-20261218.mp4"></video>
+    </dialog>
+    <script>
+    (() => {
+      const dialog = document.getElementById('em-compare-player');
+      const video = dialog.querySelector('video');
+      document.querySelectorAll('[aria-controls="em-compare-player"]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (!dialog.showModal) { location.href = video.dataset.src; return; }
+          dialog.showModal();
+          if (!video.src) video.src = video.dataset.src;
+          video.play().catch(() => { /* 手動再生用の標準コントロールを残す */ });
+        });
+      });
+      dialog.querySelector('button').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => { video.pause(); video.currentTime = 0; });
+    })();
+    </script>
 
     <aside class="sales-accountability" aria-labelledby="sales-owner">
       <h3 id="sales-owner">実際に商談を担当するのは、どんな人ですか？</h3>
