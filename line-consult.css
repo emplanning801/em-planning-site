@@ -1,0 +1,66 @@
+/* Scoped to the short question and two contact options. */
+.em-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 24px 0;
+  padding: clamp(16px, 2.3vw, 28px);
+  background: #f2f8f5;
+  border: 1px solid #c7dfd4;
+  border-radius: 12px;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  letter-spacing: normal;
+}
+.em-ask .em-ask-copy { flex: 1 1 26rem; min-width: 0; }
+.em-ask .em-ask-copy strong {
+  display: block;
+  color: #102e40;
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.6;
+  line-break: strict;
+}
+.em-ask .em-ask-copy small {
+  display: block;
+  margin-top: 6px;
+  color: #364f5d;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.em-ask .em-ask-copy span { display: inline-block; }
+.em-ask .em-ask-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.em-ask .em-ask-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #123653;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-align: center;
+}
+.em-ask .em-ask-actions .em-ask-line {
+  color: white;
+  background: #087747;
+  padding: 12px 18px;
+  border-radius: 7px;
+  gap: 9px;
+  text-decoration: none;
+}
+.em-ask-line svg { flex: none; }
+.em-ask .em-ask-actions .em-ask-line:hover { background: #065b38; }
+.em-ask a:focus-visible { outline: 3px solid #0d466b; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .em-ask { gap: 14px; padding-bottom: 10px; }
+  .em-ask .em-ask-actions { display: grid; width: 100%; gap: 2px; }
+  .em-ask .em-ask-actions .em-ask-line { padding-inline: 8px; }
+}
