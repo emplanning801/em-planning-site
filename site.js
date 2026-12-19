@@ -11,7 +11,30 @@ if(footerBrand&&!footerBrand.querySelector('.social-block')){
   const social=document.createElement('div');
   social.className='social-block';
   social.innerHTML='<span class="social-label">OFFICIAL SOCIAL</span><div class="social-links"><a class="social-link social-instagram" href="https://www.instagram.com/em_planning801/" target="_blank" rel="noopener noreferrer" aria-label="EM PLANNING公式Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg><span>Instagram</span></a><a class="social-link social-facebook" href="https://www.facebook.com/em.planning801/" target="_blank" rel="noopener noreferrer" aria-label="EM PLANNING公式Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3.5l.5-4h-4V9c0-.7.3-1 1-1Z"></path></svg><span>Facebook</span></a><a class="social-link social-x" href="https://x.com/em_planning801" target="_blank" rel="noopener noreferrer" aria-label="EM PLANNING公式X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"></path></svg><span>X</span></a><a class="social-link social-tiktok" href="https://www.tiktok.com/@em_planning801" target="_blank" rel="noopener noreferrer" aria-label="EM PLANNING公式TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.2a4.2 4.2 0 1 1-3.1-4V13a1.6 1.6 0 1 0 1 1.5V4h2Zm0 0c.7 2.5 2.2 4 5 4.4V11c-2-.1-3.6-.8-5-2"></path></svg><span>TikTok</span></a></div>';
-  footerBrand.appendChild(social);
+  const contact=document.createElement('div');
+  contact.className='footer-contact';
+  contact.innerHTML=`
+    <div class="footer-phone">
+      <a href="tel:0468747258"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2 19 19 0 0 0 17 17 2 2 0 0 0 2-2v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></svg>046-874-7258</a>
+      <span>電話受付　平日 10:00〜18:00</span>
+    </div>
+    <a class="footer-line" href="https://line.me/R/ti/p/@238vxbzl" rel="noreferrer" aria-label="EM PLANNING公式LINEで相談"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18l-5 4v-6a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4z"/><path d="M7 10.5h.1m4.9 0h.1m4.9 0h.1" stroke-width="2.5"/></svg>公式LINEで相談</a>`;
+  footerBrand.insertBefore(contact,footerBrand.querySelector('.footer-meta'));
+  footerBrand.insertBefore(social,footerBrand.querySelector('.footer-meta'));
+}
+
+// Keep the fixed consultation shortcut clear of the map and footer actions.
+const floatingContact=document.querySelector('.floating');
+if(floatingContact && 'IntersectionObserver' in window){
+  const visibleSections=new Set();
+  const contactObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting)visibleSections.add(entry.target);
+      else visibleSections.delete(entry.target);
+    });
+    floatingContact.hidden=visibleSections.size>0;
+  });
+  document.querySelectorAll('.office-home,footer.footer').forEach(el=>contactObserver.observe(el));
 }
 
 // Keep the primary navigation consistent on every page, including blog articles.
