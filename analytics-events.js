@@ -46,6 +46,59 @@
       ["manufacturing_initial","logistics_initial"].includes(incoming.utm_campaign)) {
     send("sales_email_visit", { sales_industry: incoming.utm_campaign.split("_")[0] });
   }
+  // Only the 60s comparison video. Attribute the incoming link, not a previous
+  // visit stored in this browser. Fixed event names work without GA4 setup.
+  const original = document.querySelector(
+    '#em-compare-player video[data-src="em-sales-comparison-20261218.mp4"],' +
+    'article video[src="../em-sales-comparison-20261218.mp4"]'
+  );
+  if (original) {
+    const isMail = incoming.utm_source === "em_sales" && incoming.utm_medium === "email";
+    const group = isMail && incoming.utm_campaign === "manufacturing_initial" ? "mfg"
+      : isMail && incoming.utm_campaign === "logistics_initial" ? "logistics" : "site";
+    const track = stage => send("em_video_" + group + "_" + stage, {
+      video_title: "em_sales_comparison_60s",
+      video_provider: "em_planning",
+      video_duration: 60,
+      video_current_time: Math.floor(original.currentTime)
+    });
+    let started = false, halfway = false, last = null;
+    // Count distinct seconds of the video actually played, ignoring skips,
+    // buffering, and repeated portions. Keep all state in memory only.
+    const seconds = new Set();
+    const reset = () => {
+      started = halfway = false;
+      last = null;
+      seconds.clear();
+    };
+    const sample = () => {
+      if (!started || original.seeking || last === null) return;
+      const now = original.currentTime;
+      for (let s = Math.floor(last) + 1; s <= Math.min(now, 60); s++) seconds.add(s);
+      last = now;
+      if (!halfway && seconds.size >= 30) {
+        halfway = true;
+        track("30s");
+      }
+    };
+    original.addEventListener("playing", () => {
+      last = original.currentTime;
+      if (started) return;
+      started = true;
+      track("start");
+    });
+    original.addEventListener("timeupdate", sample);
+    original.addEventListener("seeking", () => { last = null; });
+    original.addEventListener("seeked", () => {
+      if (started && !original.paused) last = original.currentTime;
+    });
+    original.addEventListener("ended", () => {
+      sample();
+      if (started && seconds.size >= 59) track("complete");
+      reset();
+    });
+    original.closest("dialog")?.addEventListener("close", reset);
+  }
   const bookingUrl = "https://timerex.net/s/em.planning801_031e/280def43";
   document.addEventListener("click", (event) => {
     const link = event.target.closest && event.target.closest("a[href]");
