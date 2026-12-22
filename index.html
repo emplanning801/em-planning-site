@@ -1,12 +1,51 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<meta charset="utf-8">
+<script>
+// Remove the private fragment before analytics loads. Never persist it.
+const emVideoSignal = (() => {
+  const match = /^#video~([a-f0-9]{32})$/.exec(location.hash);
+  if (!match) return;
+  try {
+    history.replaceState(history.state, "", "#video");
+  } catch (_) {
+    location.replace("#video");
+    return;
+  }
+  const query = new URLSearchParams(location.search);
+  const only = (key, pattern) => query.getAll(key).length === 1 && pattern.test(query.get(key));
+  if (!only("utm_source", /^em_sales$/) || !only("utm_medium", /^email$/) ||
+      !only("utm_campaign", /^manufacturing_initial$/) || !only("utm_content", /^20261223_[ab]$/)) return;
+
+  const pending = new Set(["visit", "start", "30s", "complete"]);
+  const signal = async stage => {
+    if (!pending.delete(stage)) return;
+    try {
+      const input = new TextEncoder().encode("em-20261223:" + match[1] + ":" + stage);
+      const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", input));
+      const key = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      await fetch("https://em-mail-relay.em-planning801.workers.dev/open/" + key + ".gif", {
+        method: "GET", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+        redirect: "error", keepalive: true
+      });
+    } catch (_) { /* Tracking is optional and must not interrupt playback. */ }
+  };
+  const onVisible = () => {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", onVisible);
+    signal("visit");
+  };
+  document.addEventListener("visibilitychange", onVisible);
+  onVisible();
+  return signal;
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y7NQBYMKG2">
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date);gtag("config","G-Y7NQBYMKG2");</script>
-<script defer src="analytics-events.js?v=20261219-video">
+<script defer src="analytics-events.js?v=20261223-video">
 </script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>法人向け営業支援・営業代行｜株式会社EM PLANNING</title>
 <meta name="description" content="神奈川県横須賀市のEM PLANNINGは、法人営業の新規開拓から商談・条件交渉・クロージング、案件管理まで担います。営業社員を雇う場合の総費用と、経験者に営業実務やチーム管理を任せる場合の料金・担当範囲を比較できます。">

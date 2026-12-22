@@ -56,12 +56,15 @@
     const isMail = incoming.utm_source === "em_sales" && incoming.utm_medium === "email";
     const group = isMail && incoming.utm_campaign === "manufacturing_initial" ? "mfg"
       : isMail && incoming.utm_campaign === "logistics_initial" ? "logistics" : "site";
-    const track = stage => send("em_video_" + group + "_" + stage, {
-      video_title: "em_sales_comparison_60s",
-      video_provider: "em_planning",
-      video_duration: 60,
-      video_current_time: Math.floor(original.currentTime)
-    });
+    const track = stage => {
+      send("em_video_" + group + "_" + stage, {
+        video_title: "em_sales_comparison_60s",
+        video_provider: "em_planning",
+        video_duration: 60,
+        video_current_time: Math.floor(original.currentTime)
+      });
+      if (group === "mfg" && typeof emVideoSignal === "function") emVideoSignal(stage);
+    };
     let started = false, halfway = false, last = null;
     // Count distinct seconds of the video actually played, ignoring skips,
     // buffering, and repeated portions. Keep all state in memory only.
