@@ -2,32 +2,37 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script src="measurement-mode.js?v=20261223-r1"></script>
 <script>
-// Remove the private fragment before analytics loads. Never persist it.
+// Discard the private fragment before analytics loads. Never persist it.
 const emVideoSignal = (() => {
-  const match = /^#video~([a-f0-9]{32})$/.exec(location.hash);
-  if (!match) return;
+  if (!/^#video(?:~|%7[eE])/.test(location.hash)) return;
+  const match = /^#video(?:~|%7[eE])([a-f0-9]{32})$/.exec(location.hash);
   try {
     history.replaceState(history.state, "", "#video");
   } catch (_) {
     location.replace("#video");
     return;
   }
+  if (!match || window.emTrafficExcluded === true) return;
   const query = new URLSearchParams(location.search);
   const only = (key, pattern) => query.getAll(key).length === 1 && pattern.test(query.get(key));
   if (!only("utm_source", /^em_sales$/) || !only("utm_medium", /^email$/) ||
       !only("utm_campaign", /^manufacturing_initial$/) || !only("utm_content", /^20261223_[ab]$/)) return;
 
+  // One signal per milestone per page. No fallback or retry on blocked requests.
   const pending = new Set(["visit", "start", "30s", "complete"]);
   const signal = async stage => {
-    if (!pending.delete(stage)) return;
+    if (window.emTrafficExcluded === true || !pending.delete(stage)) return;
     try {
       const input = new TextEncoder().encode("em-20261223:" + match[1] + ":" + stage);
       const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", input));
+      if (window.emTrafficExcluded === true) return;
       const key = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      // Browsers require "follow" for mode "no-cors". The response is opaque.
       await fetch("https://em-mail-relay.em-planning801.workers.dev/open/" + key + ".gif", {
         method: "GET", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
-        redirect: "error", keepalive: true
+        redirect: "follow", cache: "no-store", keepalive: true
       });
     } catch (_) { /* Tracking is optional and must not interrupt playback. */ }
   };
@@ -41,10 +46,8 @@ const emVideoSignal = (() => {
   return signal;
 })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y7NQBYMKG2">
-</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date);gtag("config","G-Y7NQBYMKG2");</script>
-<script defer src="analytics-events.js?v=20261223-video">
+<script>if (window.emLaunchAnalytics) window.emLaunchAnalytics();</script>
+<script defer src="analytics-events.js?v=20261223-r1">
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>法人向け営業支援・営業代行｜株式会社EM PLANNING</title>

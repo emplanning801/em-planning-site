@@ -6,7 +6,33 @@
   if (form.dataset.emInquiryInitialized) return;
   form.dataset.emInquiryInitialized = "true";
 
-  const entry = new URLSearchParams(location.search).get("entry");
+  const query = new URLSearchParams(location.search);
+  const entry = query.get("entry");
+  const topic = form.elements.namedItem("topic");
+  const example = document.getElementById("inquiry-message-example");
+  if (topic && example) {
+    const examples = new Map([
+      ["scope", "展示会で名刺交換した企業への連絡をお願いできますか？"],
+      ["case", "荷主に運賃の見積もりを出した後、返事がなく困っています。"],
+      ["trial", "月20時間で、取引先の選定から商談までお願いできますか？"],
+    ]);
+    const campaign = window.emTrafficExcluded ? Object.fromEntries(query.entries()) : window.emCampaignAttribution;
+    if (campaign?.utm_source === "facebook" && campaign.utm_campaign === "em_sns") {
+      if (campaign.utm_content === "quote") examples.set("case", "展示会後に見積もりを送った企業への次の連絡を相談したいです。");
+      if (campaign.utm_content === "shipping") examples.set("scope", "平日の日中に空いているトラック1台分の荷主探しをお願いできますか？");
+    }
+    const requested = query.get("topic");
+    if (!topic.value && query.getAll("topic").length === 1 && examples.has(requested)) {
+      topic.value = requested;
+    }
+    const originalExample = example.textContent;
+    const showExample = () => {
+      const hint = examples.get(topic.value);
+      example.textContent = hint ? "ひと言で構いません。例「" + hint + "」" : originalExample;
+    };
+    showExample();
+    topic.addEventListener("change", showExample);
+  }
   const sourceInfo = {};
   if (["case","price","sales","team","trial"].includes(entry)) {
     sourceInfo.cta_id = entry;
@@ -24,12 +50,13 @@
     sourceInfo.sales_industry = attribution.utm_campaign.split("_")[0];
   }
   const track = (name, parameters = {}) => {
-    if (typeof window.gtag !== "function") return;
+    if (window.emTrafficExcluded || typeof window.gtag !== "function") return;
     try {
       window.gtag("event", name, {
         form_id: "em_contact",
         contact_method: "form",
         ...sourceInfo,
+        ...(["scope","case","trial"].includes(topic?.value) ? {consultation_topic:topic.value} : {}),
         ...parameters,
       });
     } catch (_) { /* Analytics must not interrupt the inquiry. */ }
@@ -37,9 +64,10 @@
   // Revalidate the attribution at the submission boundary. Hidden fields must
   // contain fixed campaign labels, never the landing URL or arbitrary queries.
   const campaignValues = {
-    utm_source: ["em_sales", "line", "instagram", "facebook"],
+    utm_content: ["quote","shipping","trial"],
+    utm_source: ["em_sales", "line", "instagram", "facebook", "x", "tiktok"],
     utm_medium: ["email", "social"],
-    utm_campaign: ["manufacturing_initial", "logistics_initial", "online_consultation"],
+    utm_campaign: ["manufacturing_initial", "logistics_initial", "online_consultation", "em_sns"],
   };
   for (const [name, allowed] of Object.entries(campaignValues)) {
     const value = window.emCampaignAttribution && window.emCampaignAttribution[name];
@@ -61,6 +89,7 @@
   const status = document.getElementById("inquiry-status");
   const error = document.getElementById("inquiry-error");
   const fieldLabels = [
+    ["topic", "ご相談のテーマ"],
     ["name", "お名前"],
     ["company", "会社名"],
     ["email", "メールアドレス"],
@@ -85,15 +114,16 @@
   form.addEventListener("input", markStarted);
   form.addEventListener("change", markStarted);
   reviewButton.hidden = false;
-  const selectedPlan = new URLSearchParams(location.search).get('plan');
+  const selectedPlan = query.get('plan');
   if (['trial','sales','team'].includes(selectedPlan)) {
-    form.elements.namedItem('plan').value = selectedPlan;
+    const plan = form.elements.namedItem('plan');
+    if (plan && !plan.value) plan.value = selectedPlan;
     const details = form.querySelector('.optional-fields');
     if (details) details.open = true;
   }
-  if (new URLSearchParams(location.search).get("consult") === "online30") {
+  if (query.get("consult") === "online30") {
     const consultation = form.elements.namedItem("consultation");
-    if (consultation) consultation.value = "online30";
+    if (consultation && !consultation.value) consultation.value = "online30";
   }
 
   const clearError = () => {
@@ -161,6 +191,10 @@
       return;
     }
 
+    if (window.emTrafficExcluded) {
+      status.textContent = "確認用画面のため送信していません。";
+      return;
+    }
     pending = true;
     sendButton.disabled = true;
     editButton.disabled = true;
@@ -175,9 +209,17 @@
     }, 30000);
 
     try {
+      const data = new FormData(form);
+      // This reference is for Formspree, the confirmation screen and the notification only.
+      let receipt = "";
+      if (window.crypto?.getRandomValues) {
+        const bytes = window.crypto.getRandomValues(new Uint8Array(8));
+        receipt = "EM-" + Array.from(bytes, n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+        data.set("em_receipt", receipt);
+      }
       const response = await fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" },
         signal: controller.signal,
       });
@@ -205,11 +247,16 @@
       review.hidden = true;
       fields.hidden = true;
       success.hidden = false;
+      track("generate_lead");
+      if (receipt) {
+        const ref = document.createElement("p");
+        ref.textContent = "受付番号　" + receipt;
+        success.append(ref);
+      }
       form.reset();
       reviewContent.replaceChildren();
       document.getElementById("success-title").focus();
-      // Only a confirmed successful request is a lead. Never send field values.
-      track("generate_lead");
+
     } catch (_) {
       resultUnknown = true;
       track("contact_form_error", { error_type: timedOut ? "timeout" : "network" });

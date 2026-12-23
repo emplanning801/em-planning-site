@@ -1,0 +1,45 @@
+.em-guide .fee-topics {
+  margin: clamp(1.5rem, 3.5vw, 2.75rem) 0 1.5rem;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  letter-spacing: normal;
+}
+.em-guide .fee-topics h2 {
+  font-family: inherit;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  margin: 0 0 .4rem;
+}
+.em-guide .fee-topics p {
+  color: var(--em-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.fee-topics a[data-em-topic] {
+  display: grid;
+  grid-template-columns: minmax(21rem, 2fr) minmax(0, 3fr);
+  gap: .35rem 1.5rem;
+  align-items: center;
+  padding: 1rem .875rem;
+  background: #fffbf3;
+  border-top: 1px solid #e3d6bf;
+  line-height: 1.7;
+  font-size: 1rem;
+  color: var(--em-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.fee-topics a[data-em-topic]:last-child { border-bottom: 1px solid #e3d6bf; }
+.fee-topics a[data-em-topic] strong {
+  color: #923806;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.fee-topics a[data-em-topic]:is(:hover, :focus-visible) { background: #ffefd9; }
+.fee-topics a[data-em-topic]:focus-visible {
+  position: relative;
+  outline: 3px solid #0d466b;
+  outline-offset: 2px;
+}
+@media (max-width: 54rem) {
+  .fee-topics a[data-em-topic] { grid-template-columns: minmax(0, 1fr); }
+}
