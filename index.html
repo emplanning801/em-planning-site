@@ -17,15 +17,18 @@ const emVideoSignal = (() => {
   if (!match || window.emTrafficExcluded === true) return;
   const query = new URLSearchParams(location.search);
   const only = (key, pattern) => query.getAll(key).length === 1 && pattern.test(query.get(key));
-  if (!only("utm_source", /^em_sales$/) || !only("utm_medium", /^email$/) ||
-      !only("utm_campaign", /^manufacturing_initial$/) || !only("utm_content", /^20261223_[ab]$/)) return;
+  if (!only("utm_source", /^em_sales$/) || !only("utm_medium", /^email$/)) return;
+  const previous = only("utm_campaign", /^manufacturing_initial$/) && only("utm_content", /^20261223_[ab]$/);
+  const manual = only("utm_campaign", /^(manufacturing|logistics)_initial$/) && only("utm_content", /^20261225_manual$/);
+  if (!previous && !manual) return;
+  const prefix = manual ? "em-20261225:" : "em-20261223:";
 
   // One signal per milestone per page. No fallback or retry on blocked requests.
   const pending = new Set(["visit", "start", "30s", "complete"]);
   const signal = async stage => {
     if (window.emTrafficExcluded === true || !pending.delete(stage)) return;
     try {
-      const input = new TextEncoder().encode("em-20261223:" + match[1] + ":" + stage);
+      const input = new TextEncoder().encode(prefix + match[1] + ":" + stage);
       const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", input));
       if (window.emTrafficExcluded === true) return;
       const key = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
@@ -47,7 +50,7 @@ const emVideoSignal = (() => {
 })();
 </script>
 <script>if (window.emLaunchAnalytics) window.emLaunchAnalytics();</script>
-<script defer src="analytics-events.js?v=20261223-r1">
+<script defer src="analytics-events.js?v=20261225-r1">
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>法人向け営業支援・営業代行｜株式会社EM PLANNING</title>

@@ -75,7 +75,7 @@
         video_duration: 60,
         video_current_time: Math.floor(original.currentTime)
       });
-      if (group === "mfg" && typeof emVideoSignal === "function") emVideoSignal(stage);
+      if (salesMail && typeof emVideoSignal === "function") emVideoSignal(stage);
     };
     let started = false, halfway = false, last = null;
     // Count distinct seconds of the video actually played, ignoring skips,
