@@ -67,6 +67,19 @@ const emVideoSignal = (() => {
 <meta name="theme-color" content="#06233e">
 <link rel="preload" as="image" href="assets/strategy-meeting.jpg">
 <link rel="stylesheet" href="home-20261220.css">
+<style>
+.hero .button,.connect .button,.first-film{background:#b94408;gap:14px}
+.button small,.first-film span{border-left:1px solid #ffffff85;padding-left:13px;font:500 14px/1.35 sans-serif}
+.hero .actions{margin-top:24px}
+.hero .first-note{font-size:14px;margin:12px 0 0;color:#f1f7fc}
+.film-actions .first-film{min-height:48px;font-size:15px;padding:9px 18px;gap:10px}
+@media(max-width:900px){
+  .button small,.first-film span{font-size:13px;padding-left:10px}
+  .hero .actions{margin-top:18px}
+  .hero .first-note{font-size:13px}
+  .hero .lead{font-size:clamp(13px,3.94vw,16px)}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ</a>
@@ -85,13 +98,14 @@ const emVideoSignal = (() => {
  <section class="hero" aria-labelledby="home-intro-title">
   <div class="scene" aria-hidden="true"></div>
   <div class="wrap hero-copy">
-   <p class="label">法人向け営業支援・営業代行</p>
-   <h1 id="home-intro-title"><span>受注目標を追う、</span><span>貴社の社外営業担当。</span></h1>
-   <p class="lead"><span>新規開拓から商談、条件交渉まで。</span><span>見積もりの後も、受注に向けて動きます。</span></p>
+   <p class="label">一般貨物運送業・製造業などの経営者へ</p>
+   <h1 id="home-intro-title"><span>経営・営業の悩み、</span><span>まずは無料相談。</span></h1>
+   <p class="lead"><span>社長に集中する仕事を一緒に整理します。</span><span>ご契約後は、商談やチーム運営も担います。</span></p>
    <div class="actions">
-    <a class="button" href="contact.html#online-consultation">無料で営業の相談をする <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-6-6 6 6-6 6"/></svg></a>
+    <a class="button" href="contact.html#online-consultation">初回無料相談 <small>オンライン 約30分</small> <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-6-6 6 6-6 6"/></svg></a>
     <a class="pv-cover" aria-haspopup="dialog" aria-label="社外営業って何をするの？ 紹介動画を再生する（60秒）" href="sales-pv-60s-e22f95b6.mp4"><span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l10 7-10 7z" fill="currentColor"/></svg></span><span class="pv-title">社外営業って何をするの？</span><small class="pv-time">60秒</small></a>
    </div>
+   <p class="first-note">ご相談だけでも構いません。契約は不要です。</p>
   </div>
  </section>
  <dialog class="pv-screen" aria-labelledby="pv-caption">
@@ -165,7 +179,8 @@ const emVideoSignal = (() => {
     </div>
     <div class="film-actions">
      <button class="film-watch" type="button" aria-haspopup="dialog" aria-controls="em-compare-player"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 3l11 7-11 7z" fill="currentColor"/></svg>60秒で違いを見る</button>
-     <a class="film-trial" href="contact.html?entry=trial&amp;plan=trial#inquiry-form">1か月の営業トライアルを相談する <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-6-6 6 6-6 6"/></svg></a>
+     <a class="button first-film" href="contact.html#online-consultation">初回無料相談<span>約30分</span></a>
+     <a class="film-trial" href="contact.html?entry=trial&amp;plan=trial#inquiry-form">1か月のトライアルについて聞く <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-6-6 6 6-6 6"/></svg></a>
     </div>
    </div>
    <dialog id="em-compare-player" aria-label="EM PLANNINGの営業支援（60秒）">
@@ -232,9 +247,9 @@ const emVideoSignal = (() => {
  <section id="sales-plan-guide" data-pricing class="trial">
   <div class="wrap trial-grid">
    <div>
-    <p class="label">1か月の営業トライアル</p>
-    <h2 id="home-prices-title"><span>まずは1か月、</span><span>営業を任せてみる。</span></h2>
-    <p>準備と営業の時間配分を決め、実際に営業先へ連絡します。終了時に、先方の反応と今後の見込みを共有します。</p>
+    <p class="label">ご希望の方のみ｜有料の営業トライアル</p>
+    <h2 id="home-prices-title"><span>1か月、営業を</span><span>任せてみる。</span></h2>
+    <p>準備と営業の時間配分を決め、実際に営業先へ連絡します。終了時に先方の反応と今後の見込みを共有し、双方が合意した場合のみ継続します。</p>
    </div>
    <div class="trial-price">
     <div class="money"><strong>10<span>万円</span></strong><span>税別（税込11万円）</span></div>
@@ -276,10 +291,10 @@ const emVideoSignal = (() => {
  </div>
  <section class="band connect" id="consult">
   <div class="wrap">
-   <h2 id="consultation-outcomes-title">営業のどこで、お困りですか？</h2>
-   <p><span>「見積もりを出したのに、返事がない」</span><span>そんな一言から、ご相談ください。</span></p>
+   <h2 id="consultation-outcomes-title">社長が抱える仕事、どう分担しますか？</h2>
+   <p><span>EMは社外の事業推進パートナーとして、</span><span>経営課題の整理から、商談や営業チームの運営まで支えます。</span></p>
    <div class="actions">
-    <a class="button" href="contact.html#online-consultation">無料で営業の相談をする <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-6-6 6 6-6 6"/></svg></a>
+    <a class="button" href="contact.html#online-consultation">初回無料相談 <small>オンライン 約30分</small> <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-6-6 6 6-6 6"/></svg></a>
     <a class="lineButton" rel="noreferrer" href="https://line.me/R/ti/p/@238vxbzl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18l-5 4v-6a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4z"/><path d="M7 10.5h.1m4.9 0h.1m4.9 0h.1" stroke-width="2.5"/></svg>LINEでちょっと相談</a>
    </div>
   </div>

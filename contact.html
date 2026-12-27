@@ -27,6 +27,21 @@
 <link rel="stylesheet" href="consultation.css?v=20261210-1">
 <link rel="stylesheet" href="line-consult.css?v=20261220-2">
 <link rel="stylesheet" href="em-referral.css?v=20261220-1">
+<style>
+#online-consultation{padding-top:clamp(26px,3.2vw,48px)}
+#online-consultation h1{margin:4px 0 12px}
+#online-consultation .eyebrow{margin:0}
+.online-intro{margin:0;max-width:47em}
+.online-terms span{display:inline-block}
+.online-terms{margin:10px 0;color:#123249;line-height:1.8;font-weight:700}
+.consultation-options>div:first-child{border-top:4px solid #b94408}
+.consultation-options h2{font-size:clamp(18px,2vw,22px);letter-spacing:0;text-wrap:balance}
+.consultation-options{margin-bottom:10px}
+@media(max-width:680px){
+  .online-intro,.online-terms,.consultation-options p{font-size:15px;line-height:1.75}
+  .consultation-options{gap:16px;margin-top:18px}
+}
+</style>
 </head>
 <body class="page-contact">
 <header class="site-header">
@@ -52,8 +67,14 @@
 </header>
 <main id="main">
 <section class="online-consultation" id="online-consultation" aria-labelledby="online-consultation-title">
-<div class="container"><p class="eyebrow">初回の無料相談</p><h1 id="online-consultation-title">まずはオンラインで、<br>営業のお困りごとをお聞かせください。</h1>
-<p class="online-intro">「新しい取引先を増やしたい」「見積もりの後が続かない」「社長の営業負担を減らしたい」。まだ依頼内容が決まっていなくても構いません。代表の森が現状を伺い、外部に任せる価値がある業務を一緒に整理します。</p>
+<div class="container"><p class="eyebrow">経営・営業・組織運営のご相談</p>
+<h1 id="online-consultation-title">まずは無料相談</h1>
+<p class="online-intro">営業も現場の判断も、社長に集中していませんか。代表の森が、何から取り組み、誰に何を任せるかを一緒に整理します。</p>
+<p class="online-terms">初回のご相談に費用は一切かかりません。<span>ご相談のみでも構いません。</span><span>契約は不要です。</span></p>
+<div class="consultation-options"><div><h2>初回無料相談（約30分）</h2><p>オンラインでお話を伺います。お申し込み後、担当者がメールで日程を調整します。</p><a class="btn btn-orange" href="contact.html?consult=online30#inquiry-form">初回無料相談を申し込む</a></div>
+<div><h2>日時を選んで予約（60分枠）</h2><p>TimeRexで空き日時を選べます。約30分の初回相談はフォームからお申し込みください。</p><button type="button" class="btn btn-outline" id="booking-load" hidden>空き日時を表示する（60分枠）</button><p><a href="https://timerex.net/s/em.planning801_031e/280def43/" target="_blank" rel="noopener">別画面で予約ページを開く →</a></p></div></div>
+<p class="consultation-note"><a href="privacy.html#booking-privacy">予約時の情報の取り扱い</a></p>
+<div id="booking-region" hidden><p id="booking-status" role="status">カレンダーを読み込んでいます。</p><div id="timerex_calendar" data-url="https://timerex.net/s/em.planning801_031e/280def43"></div><p class="consultation-note">日程・入力内容を確認し、TimeRexの最終操作を行うと予約が確定します。表示できない場合は、上の「別画面で予約ページを開く」をご利用ください。</p></div>
 <aside class="em-ask em-line-intro" aria-label="公式LINEでのご相談">
   <div class="em-ask-copy">
     <strong>予約なしで、まずはひと言。</strong>
@@ -67,17 +88,13 @@
 </aside>
 <aside class="ref-contact" aria-label="企業紹介"><div><strong>営業でお困りの企業をご紹介いただける方へ</strong><p>ご紹介の流れと、紹介報酬の対象になる条件をご案内します。</p></div><a href="index.html#referral">企業紹介キャンペーンを見る →</a></aside>
 <ol class="consultation-topics"><li><strong>現状と課題</strong><span>今の営業体制、増やしたい取引、止まっている工程を伺います。</span></li><li><strong>期待するメリット</strong><span>商談機会、条件の改善、社内の負担軽減など、何を変えたいか確認します。</span></li><li><strong>支援範囲と判断材料</strong><span>優先する仕事と、費用に見合うか確かめる指標を整理します。</span></li></ol>
-<div class="consultation-options"><div><h2>短時間で、まず課題を話したい方</h2><p>30分のオンラインヒアリングをご希望の場合は、フォームからお申し込みください。担当者から日程をご相談します。</p><a class="btn btn-orange" href="contact.html?consult=online30#inquiry-form">30分のヒアリングを申し込む</a></div>
-<div><h2>空いている日時から選びたい方</h2><p>既存のTimeRexで日程を選べます。現在の予約枠は<strong>60分</strong>です。ご都合に合う枠がない場合は、フォームでご相談ください。</p><button type="button" class="btn btn-outline" id="booking-load" hidden>空き日時を表示する（60分枠）</button><p><a href="https://timerex.net/s/em.planning801_031e/280def43/" target="_blank" rel="noopener">別画面で予約ページを開く →</a></p></div></div>
-<p class="consultation-note">ご相談だけで契約が決まることはありません。予約にはTimeRexを使用します。<a href="privacy.html#booking-privacy">予約時の情報の取り扱い</a></p>
-<div id="booking-region" hidden><p id="booking-status" role="status">カレンダーを読み込んでいます。</p><div id="timerex_calendar" data-url="https://timerex.net/s/em.planning801_031e/280def43"></div><p class="consultation-note">日程・入力内容を確認し、TimeRexの最終操作を行うと予約が確定します。表示できない場合は、上の「別画面で予約ページを開く」をご利用ください。</p></div>
 </div></section>
 <section class="section section-pale">
 <div class="container">
 <div class="contact-grid">
 <section class="inquiry-panel" aria-labelledby="inquiry-heading">
 <h2 id="inquiry-heading">フォームで無料相談を申し込む</h2>
-<p>新規開拓や商談など、いま相談したいことをお聞かせください。プランは未定でも構いません。担当者がメールでご連絡します。</p>
+<p>経営や営業、社内の役割分担など、気になることをひと言お聞かせください。プランが未定でも構いません。</p>
 <form id="inquiry-form" action="https://formspree.io/f/mbggbbpw" method="POST">
 <input type="hidden" name="_subject" value="【HPお問い合わせ】EM PLANNING">
 <div id="inquiry-fields">
