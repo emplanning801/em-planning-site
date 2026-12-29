@@ -16,7 +16,106 @@
 <link rel="stylesheet" href="../styles.css?v=20260906-1">
   <link rel="stylesheet" href="../brand-2026.css?v=20260919-1">
   <link rel="icon" href="../logo-primary.jpg.JPG">
-  <script src="../measurement-mode.js?v=20261223-r1"></script><script>if (window.emLaunchAnalytics) window.emLaunchAnalytics();</script>
+  <script src="../measurement-mode.js?v=20261223-r1"></script>
+  <script>
+  // Remove the private fragment before Google Analytics or any other tags load.
+  (() => {
+    "use strict";
+    const match = /^#video(?:~|%7[eE])([0-9a-f]{32})$/.exec(location.hash);
+    if (/^#video(?:~|%7e)/i.test(location.hash)) {
+      try { history.replaceState(history.state, "", location.pathname + location.search); }
+      catch (_) { location.replace("#video"); return; }
+    }
+    if (window.emTrafficExcluded || location.pathname !== "/blog/episode-03-president.html") return;
+    const query = new URLSearchParams(location.search);
+    const only = (key, allowed) => query.getAll(key).length === 1 && allowed.includes(query.get(key));
+    const individual = match &&
+      only("utm_source", ["em_sales"]) && only("utm_medium", ["email"]) &&
+      only("utm_campaign", ["logistics_initial", "wholesale_initial"]) &&
+      only("utm_content", ["20261230_manual"]);
+    const signal = async stage => {
+      if (!individual || window.emTrafficExcluded) return;
+      try {
+        const input = new TextEncoder().encode("em-20261230:" + match[1] + ":" + stage);
+        const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", input));
+        if (window.emTrafficExcluded) return;
+        const key = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+        await fetch("https://em-mail-relay.em-planning801.workers.dev/open/" + key + ".gif", {
+          method: "GET", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+          redirect: "follow", cache: "no-store", keepalive: true
+        });
+      } catch (_) { /* Blocked measurement must not interrupt playback. */ }
+    };
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", onVisible);
+      signal("visit");
+    };
+    if (individual) {
+      document.addEventListener("visibilitychange", onVisible);
+      onVisible();
+    }
+
+    // Count playback cycles, not resumes. Merge actual watched ranges per cycle.
+    let started = false, reached30 = false, last = null, ranges = [];
+    const track = (video, stage) => {
+      if (window.emTrafficExcluded) return;
+      signal(stage);
+      if (typeof window.gtag !== "function") return;
+      try {
+        window.gtag("event", "em_video_ep3_" + stage, {
+          page_path: location.pathname, video_title: "em_president_03_75s",
+          video_provider: "em_planning", video_duration: 75,
+          video_current_time: Math.floor(video.currentTime)
+        });
+      } catch (_) {}
+    };
+    const sample = video => {
+      if (!started || last === null || video.seeking) return;
+      const now = Math.min(video.currentTime, 75);
+      if (now > last) {
+        const merged = [];
+        for (const part of ranges.concat([[last, now]]).sort((a,b) => a[0]-b[0])) {
+          const prev = merged[merged.length - 1];
+          if (prev && part[0] <= prev[1]) prev[1] = Math.max(prev[1], part[1]);
+          else merged.push(part);
+        }
+        ranges = merged;
+      }
+      last = now;
+      const viewed = ranges.reduce((s, [a,b]) => s + b - a, 0);
+      if (!reached30 && viewed >= 30) {
+        reached30 = true;
+        track(video, "30s");
+      }
+    };
+    const handle = event => {
+      const video = event.target;
+      if (!video.matches?.('article .episode video[src="../em-president-03-v3.mp4"]')) return;
+      if (event.type === "playing") {
+        if (last === null) last = video.currentTime;
+        if (!started) { started = true; track(video, "start"); }
+      } else if (event.type === "seeking") {
+        last = null;
+      } else if (event.type === "seeked") {
+        if (started && !video.paused) last = video.currentTime;
+      } else {
+        sample(video);
+        if (event.type === "pause") last = null;
+        if (event.type === "ended") {
+          if (started && ranges.reduce((s, [a,b]) => s + b - a, 0) >= 74) track(video, "complete");
+          started = reached30 = false;
+          last = null;
+          ranges = [];
+        }
+      }
+    };
+    for (const name of ["playing", "timeupdate", "pause", "seeking", "seeked", "ended"]) {
+      document.addEventListener(name, handle, true);
+    }
+  })();
+  </script>
+  <script>if (window.emLaunchAnalytics) window.emLaunchAnalytics();</script>
   <script defer src="../analytics-events.js?v=20261223-r1"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "動画でわかる社外営業｜第3話 社長が営業をやめられない。", "datePublished": "2026-12-29", "url": "https://em-planning.co.jp/blog/episode-03-president.html", "description": "社員を増やしても見積もりが社長の机に戻るのはなぜか。製造業の架空の商談を例に、先方への確認、現場の判断、社長の承認を分ける方法を75秒の動画とともに紹介します。", "image": "https://em-planning.co.jp/em-president-03.jpg", "isPartOf": {"@type": "CreativeWorkSeries", "name": "動画でわかる社外営業"}, "author": {"@type": "Organization", "name": "株式会社EM PLANNING"}}</script>
 <link rel="stylesheet" href="../line-consult.css?v=20261220">
